@@ -28,14 +28,10 @@
     "WORKSPACE_FOLDER": "${containerWorkspaceFolder}",
     // Inherit (optional) Atuin key and password from local environment to setup sync.
     "ATUIN_KEY": "${localEnv:ATUIN_KEY}",
-    "ATUIN_PASSWORD": "${localEnv:ATUIN_PASSWORD}",
-    // Codespaces sets GITHUB_TOKEN, and github-cli respects that but prioritizes GH_TOKEN.
-    // So we can have one config that works with GITHUB_TOKEN on Codespaces and GH_TOKEN locally.
-    "GH_TOKEN": "${localEnv:GH_TOKEN}",
-    // Inherit (optional) terminus token from local environment for auto-login.
-    "TERMINUS_TOKEN": "${localEnv:TERMINUS_TOKEN}",
-    // Inherit (optional) devops terminus token from local environment for auto-login. This is intended only as a fallback in case personal terminus token isn't set, and is used only during creation. This is intended only for Codespaces, but is supported in devcontainers for troubleshooting.
-    "DEVOPS_TERMINUS_TOKEN": "${localEnv:DEVOPS_TERMINUS_TOKEN}"
+    "ATUIN_PASSWORD": "${localEnv:ATUIN_PASSWORD}"
+    // No GH_TOKEN or TERMINUS_TOKEN: gh and Terminus use in-container logins
+    // (`gh auth login`, `terminus auth:login`) kept on named volumes
+    // (docker-compose.yml). Codespaces sets GITHUB_TOKEN itself.
   },
   // Set defaults for mysql command line, db-rebuild.sh, and script/pantheon/deploy-to-*
   "remoteEnv": {
@@ -56,10 +52,6 @@
     "ATUIN_PASSWORD": {
       "description": "Set your Atuin password for sync (OPTIONAL)",
       "documentationUrl": "https://docs.atuin.sh/guide/sync/"
-    },
-    "TERMINUS_TOKEN": {
-      "description": "Set your Pantheon machine token to use terminus",
-      "documentationUrl": "https://docs.pantheon.io/machine-tokens"
     }
   },
   // Run lifecycle scripts from our custom image (they will invoke local scripts if we have them)

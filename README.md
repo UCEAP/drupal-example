@@ -39,7 +39,6 @@ For more control over your development environment, you can run your favorite ID
 
 1. Install [Visual Studio Code](https://code.visualstudio.com/)
 2. Install [GitHub Codespaces](https://marketplace.visualstudio.com/items?itemName=GitHub.codespaces) extension for Visual Studio Code
-3. (OPTIONAL) Set your TERMINUS_TOKEN secret[^1]
 3. Press F1 (on Windows) or Shift-Command-P (on macOS) to open the command palette
 4. Type “create new codespace”
 5. Start typing the name of the project you are working on and select the matching autocomplete result
@@ -50,6 +49,7 @@ For more control over your development environment, you can run your favorite ID
 10. Then click on the “Ports” tab in the bottom panel
 11. Hover over the line for port 8080 and click the 🌐 globe icon to open the site in your browser
 12. Return to Visual Studio Code and start coding.
+13. (OPTIONAL) To use Terminus, follow [Terminus (Pantheon) Authentication](#terminus-pantheon-authentication)
 
 ## Option 3: Local 📦 
 For minimal latency you can run the server locally in a container using Docker, which also lets you work while offline. These instructions assume you want to use Visual Studio Code. If you want to use PhpStorm instead then use the [Dev Containers plugin](https://plugins.jetbrains.com/plugin/21962-dev-containers) from the IntelliJ IDE Plugin Marketplace.
@@ -57,25 +57,25 @@ For minimal latency you can run the server locally in a container using Docker, 
 > ### When to use this option
 > This should be your standard choice for long term work on this project. It is faster than Codespaces and almost as convenient.
 
-1. If you haven’t already, [generate a new SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) and [add the new SSH key to your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) [^2]
-2. Set your GH_TOKEN environment variable [^3]
-3. (OPTIONAL) Setup Terminus [^4]
-6. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-7. Install [Visual Studio Code](https://code.visualstudio.com/)
-8. Install [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension for Visual Studio Code
-9. Press F1 (on Windows) or Shift-Command-P (on macOS) to open the command palette
-10. Type “dev container clone repo” and select the first result
-11. Select GitHub as the source
-12. Start typing the name of the project you are working on and select the matching autocomplete result
-13. Select the branch you want to work on
-14. Wait several seconds while the container is built
-15. Once it is complete. press Shift-Command-P and “remote install local extensions” (select all and install)
-16. Then click on the “Ports” tab in the bottom panel
-17. Hover over the line for port 8080 and click the 🌐 globe icon to open the site in your browser
-18. Return to Visual Studio Code and start coding.
+1. If you haven’t already, [generate a new SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) and [add the new SSH key to your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) [^1]
+2. (OPTIONAL) Add an [SSH key for Pantheon](https://docs.pantheon.io/ssh-keys)
+3. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+4. Install [Visual Studio Code](https://code.visualstudio.com/)
+5. Install [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension for Visual Studio Code
+6. Press F1 (on Windows) or Shift-Command-P (on macOS) to open the command palette
+7. Type “dev container clone repo” and select the first result
+8. Select GitHub as the source
+9. Start typing the name of the project you are working on and select the matching autocomplete result
+10. Select the branch you want to work on
+11. Wait several seconds while the container is built
+12. Once it is complete. press Shift-Command-P and “remote install local extensions” (select all and install)
+13. Then click on the “Ports” tab in the bottom panel
+14. Hover over the line for port 8080 and click the 🌐 globe icon to open the site in your browser
+15. Return to Visual Studio Code and start coding.
+16. Log in to the GitHub CLI and (optionally) Terminus inside the container, as described in [Authentication](#authentication-)
 
 > ### Want to access these files from your regular tools?
-> Using "Clone Repository in Container Volume" as described above keeps your working copy inside the container. This is great for keeping things isolated (e.g. if you're working on multiple branches simultaneously you can easily do so using multiple containers), but it makes the files inaccessible to applications running on your local system such as Tower or Kaleidoscope. If you want your working copy to be accessible to your local operating system, then checkout the repository (perhaps using <a href="https://desktop.github.com">GitHub Desktop</a>[^5]) and open the directory in VS Code. You should get a VS Code notification prompting you to "Reopen in a container". Do that and you'll have the best of both worlds: easy containerized development environment, with files accessible to all your favorite local tools. 
+> Using "Clone Repository in Container Volume" as described above keeps your working copy inside the container. This is great for keeping things isolated (e.g. if you're working on multiple branches simultaneously you can easily do so using multiple containers), but it makes the files inaccessible to applications running on your local system such as Tower or Kaleidoscope. If you want your working copy to be accessible to your local operating system, then checkout the repository (perhaps using <a href="https://desktop.github.com">GitHub Desktop</a>[^2]) and open the directory in VS Code. You should get a VS Code notification prompting you to "Reopen in a container". Do that and you'll have the best of both worlds: easy containerized development environment, with files accessible to all your favorite local tools. 
 
 ## Option 4: Metal 💻 
 If you want to go old-school then you can run the project on bare metal rather than in a container.
@@ -85,14 +85,33 @@ If you want to go old-school then you can run the project on bare metal rather t
 
 Follow the steps in [Setup local development with Valet from scratch](https://github.com/UCEAP/myeap2/wiki/Setup-local-development-with-Valet-from-scratch). These instructions are out of date and you will need to tweak them extensively.
 
-[^1]: <a href="https://docs.pantheon.io/machine-tokens">Create a Terminus machine token</a> then add it to <a href="https://github.com/settings/codespaces">your personal Codespaces secrets</a>
-[^2]: Note that if you are [using 1Password for your ssh-agent](https://developer.1password.com/docs/ssh/agent/), you’ll also need to [set the SSH_AUTH_SOCK env var](https://developer.1password.com/docs/ssh/get-started/#step-4-configure-your-ssh-or-git-client)
-[^3]: Follow <a href="https://docs.github.com/en/github-cli/github-cli/quickstart">GitHub CLI quickstart</a> then edit your `~/.zprofile` to add:
-    ``` zsh
-    export GH_TOKEN=`gh auth token`
-    ```
-[^4]: Add an <a href="https://docs.pantheon.io/ssh-keys">SSH key for Pantheon</a> and set a TERMINUS_TOKEN environment variable, perhaps by <a href="https://docs.pantheon.io/machine-tokens">create a Terminus machine token</a> then edit your `~/.zprofile` to add:
-    ``` zsh
-    export TERMINUS_TOKEN='YOUR_TOKEN_HERE'
-    ```
-[^5]: Note that on macOS, GitHub Desktop defaults to checking out repositories in your Documents folder. If you keep your Documents in iCloud Drive, this will cause problems with bind mounts in Docker! So choose a different parent directory for your working copy.
+## Authentication 🔑
+
+The devcontainer does not read a `GH_TOKEN` or `TERMINUS_TOKEN` from your host. Instead you log in once inside the container, and the login is kept in a Docker volume so it survives container rebuilds.
+
+### GitHub CLI Authentication
+
+Log `gh` in once, inside the container:
+
+```bash
+gh auth login -p https -s project
+```
+
+`gh` and anything that calls it need this login. git keeps working in VS Code without it, through the editor's forwarded credentials. Codespaces needs no login, because it sets `GITHUB_TOKEN` itself. Post-create warns when `gh` has no login.
+
+The login is kept in a Docker volume (`drupal-example-gh-config`, mounted at `~/.config/gh`). To log out completely, run `gh auth logout`, or stop the devcontainer and `docker volume rm drupal-example-gh-config`.
+
+### Terminus (Pantheon) Authentication
+
+Neither the local devcontainer nor Codespaces reads a `TERMINUS_TOKEN`; only CI uses one. Log Terminus in once, inside the container, with a [machine token](https://docs.pantheon.io/machine-tokens):
+
+```bash
+read -rs TOKEN && terminus auth:login --machine-token="$TOKEN"; unset TOKEN
+```
+
+The command waits, silently, for you to paste the token and press Enter, which keeps the token out of your shell history. Then **rebuild the container**. A new container has no Terminus login, so its first build skips the steps that need Pantheon, such as downloading the dev site's uploaded files. Post-create warns when Terminus has no login. The rebuild runs those steps.
+
+The login is kept in a Docker volume (`drupal-example-terminus-cache`, mounted at `~/.terminus/cache`). To log out completely, run `terminus auth:logout`, or stop the devcontainer and `docker volume rm drupal-example-terminus-cache`.
+
+[^1]: Note that if you are [using 1Password for your ssh-agent](https://developer.1password.com/docs/ssh/agent/), you’ll also need to [set the SSH_AUTH_SOCK env var](https://developer.1password.com/docs/ssh/get-started/#step-4-configure-your-ssh-or-git-client)
+[^2]: Note that on macOS, GitHub Desktop defaults to checking out repositories in your Documents folder. If you keep your Documents in iCloud Drive, this will cause problems with bind mounts in Docker! So choose a different parent directory for your working copy.
